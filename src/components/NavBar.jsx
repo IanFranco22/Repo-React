@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import CartWidget from "./CartWidget";
 
 function NavBar() {
@@ -7,24 +8,18 @@ function NavBar() {
       style={{
         display: "flex",
         justifyContent: "space-between",
-        padding: "10px",
-        background: "#eee",
+        padding: "1rem",
+        backgroundColor: "#eee",
       }}
     >
+      <h2>
+        <Link to="/">Mi Tienda</Link>
+      </h2>
       <div>
-        <h2>MiTienda</h2>
+        <Link to="/">Inicio</Link> |{" "}
+        <Link to="/category/tecnologia">Tecnología</Link> |{" "}
+        <Link to="/category/ropa">Ropa</Link>
       </div>
-      <ul style={{ display: "flex", gap: "15px", listStyle: "none" }}>
-        <li>
-          <a href="#">Inicio</a>
-        </li>
-        <li>
-          <a href="#">Productos</a>
-        </li>
-        <li>
-          <a href="#">Contacto</a>
-        </li>
-      </ul>
       <CartWidget />
     </nav>
   );
